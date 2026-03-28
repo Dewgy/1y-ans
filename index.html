@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Anniversary!</title>
+    
+    <!-- Google Fonts for romantic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        romantic: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                        }
+                    },
+                    fontFamily: {
+                        'script': ['"Dancing Script"', 'cursive'],
+                        'serif': ['Lora', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Disable scrolling manually */
+        html, body { 
+            height: 100%;
+            margin: 0;
+            overflow: hidden; /* Prevent scrolling */
+            scroll-behavior: smooth; 
+        }
+        
+        body {
+            font-family: 'Lora', serif;
+            background-color: #fdf2f8; 
+            color: #831843;
+            transition: background-color 1s ease; 
+        }
+
+        section {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        #main-container {
+            display: flex;
+            flex-direction: column;
+            transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1);
+            height: 100%;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            transform: translateY(0);
+            animation: fall linear forwards;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* Content Transition Effects */
+        .content-wrap {
+            opacity: 0;
+            transform: scale(0.9) translateY(30px);
+            transition: opacity 1.2s ease, transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform, opacity;
+        }
+
+        .active-section .content-wrap {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Slide to Continue Styling */
+        .slider-container {
+            position: relative;
+            width: 280px;
+            height: 60px;
+            background: rgba(255, 228, 241, 0.8);
+            border-radius: 30px;
+            border: 2px solid #f9a8d4;
+            margin: 2rem auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            user-select: none;
+            touch-action: none;
+            box-shadow: inset 0 2px 6px rgba(186, 24, 93, 0.1);
+        }
+
+        .slider-text {
+            color: #be185d;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 2;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+
+        .slider-handle {
+            position: absolute;
+            left: 4px;
+            width: 52px;
+            height: 52px;
+            background: #ec4899;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: grab;
+            z-index: 4;
+            box-shadow: 0 4px 10px rgba(186, 24, 93, 0.3);
+            transition: transform 0.1s ease-out;
+        }
+
+        .slider-handle:active {
+            cursor: grabbing;
+        }
+
+        .slider-fill {
+            position: absolute;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #f472b6, #ec4899);
+            width: 0;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: 30px 0 0 30px;
+        }
+
+        /* Interactive Envelope Styles */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #fbcfe8;
+            margin: 0 auto;
+            cursor: pointer;
+            perspective: 1000px;
+            box-shadow: 0 10px 30px rgba(131, 24, 67, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-5px);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #f472b6;
+            z-index: 10;
+            transition: transform 0.6s ease;
+            transform-origin: top;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: #be185d;
+            border-radius: 50%;
+            z-index: 11;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fbcfe8;
+            border-radius: 0 0 5px 5px;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #fce7f3;
+            border-bottom: 110px solid transparent;
+            border-top: 110px solid transparent;
+        }
+
+        .envelope-body::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-right: 160px solid #fce7f3;
+            border-bottom: 110px solid transparent;
+            border-top: 110px solid transparent;
+        }
+
+        /* The Paper/Letter Inside */
+        .letter-paper {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            height: 180px;
+            background: white;
+            padding: 20px;
+            z-index: 4;
+            transition: transform 1s ease 0.3s, opacity 0.5s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Open State */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .letter-paper {
+            transform: translateY(-160px) scale(1.1);
+            height: auto;
+            max-height: 80vh;
+            width: 90vw;
+            max-width: 600px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            z-index: 100;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            opacity: 1;
+            padding: 40px;
+        }
+
+        /* Letter Content Scrollbar */
+        .letter-scroll-area {
+            max-height: 60vh;
+            overflow-y: auto;
+            width: 100%;
+            padding-right: 10px;
+        }
+
+        .letter-scroll-area::-webkit-scrollbar {
+            width: 4px;
+        }
+        .letter-scroll-area::-webkit-scrollbar-thumb {
+            background: #f9a8d4;
+            border-radius: 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(131, 24, 67, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .envelope-wrapper.open ~ .overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        body.bg-step-0 { background-color: #fdf2f8; }
+        body.bg-step-1 { background-color: #fff1f2; }
+        body.bg-step-2 { background-color: #fdf2f8; }
+        body.bg-step-3 { background-color: #9d174d; }
+    </style>
+</head>
+<body class="antialiased overflow-hidden relative bg-step-0">
+
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <div id="main-container">
+
+        <!-- Section 0: Home -->
+        <section id="home" class="active-section">
+            <div class="text-center content-wrap px-4">
+                <p class="text-romantic-500 font-semibold tracking-wider uppercase mb-4 text-sm">Happy 1st Anniversary</p>
+                <h1 class="font-script text-6xl sm:text-8xl md:text-9xl text-romantic-700 mb-6">365 Days of Us</h1>
+                <p class="text-lg sm:text-xl text-romantic-800 max-w-2xl mx-auto mb-10 italic">"Every love story is beautiful, but ours is my favorite."</p>
+                <div class="slider-container" data-target="1">
+                    <div class="slider-text">Slide to Celebrate</div>
+                    <div class="slider-fill"></div>
+                    <div class="slider-handle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Counter -->
+        <section id="counter">
+            <div class="max-w-4xl mx-auto px-4 text-center content-wrap">
+                <h2 class="font-script text-5xl text-romantic-700 mb-4">Time Since We Said "Yes"</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                    <div class="bg-white/80 rounded-2xl p-6 shadow-sm border border-romantic-200">
+                        <div id="days" class="text-4xl font-bold text-romantic-700 mb-2">364</div>
+                        <div class="text-xs text-romantic-600 uppercase">Days</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-6 shadow-sm border border-romantic-200">
+                        <div id="hours" class="text-4xl font-bold text-romantic-700 mb-2">0</div>
+                        <div class="text-xs text-romantic-600 uppercase">Hours</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-6 shadow-sm border border-romantic-200">
+                        <div id="minutes" class="text-4xl font-bold text-romantic-700 mb-2">0</div>
+                        <div class="text-xs text-romantic-600 uppercase">Minutes</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-6 shadow-sm border border-romantic-200">
+                        <div id="seconds" class="text-4xl font-bold text-romantic-700 mb-2">0</div>
+                        <div class="text-xs text-romantic-600 uppercase">Seconds</div>
+                    </div>
+                </div>
+                <div class="slider-container" data-target="2">
+                    <div class="slider-text">Slide to Play</div>
+                    <div class="slider-fill"></div>
+                    <div class="slider-handle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Quiz -->
+        <section id="game">
+            <div class="max-w-3xl mx-auto px-4 content-wrap w-full">
+                <div class="bg-white p-8 rounded-2xl shadow-xl border border-romantic-100 min-h-[350px] flex flex-col justify-center text-center">
+                    <div class="text-sm font-bold text-romantic-600 mb-4 uppercase">Score: <span id="score-display">0</span></div>
+                    <div id="quiz-area">
+                        <h3 id="question-text" class="text-2xl font-serif text-romantic-800 mb-10">Loading...</h3>
+                        <div class="flex justify-center gap-4">
+                            <button onclick="answerQuestion(true)" class="bg-romantic-500 text-white px-8 py-3 rounded-full w-32">Yes</button>
+                            <button onclick="answerQuestion(false)" class="bg-romantic-100 text-romantic-800 px-8 py-3 rounded-full w-32 border">No</button>
+                        </div>
+                        <p id="feedback-text" class="mt-8 text-romantic-600 h-6"></p>
+                    </div>
+                    <div id="win-screen" class="hidden flex-col items-center">
+                        <h3 class="font-script text-5xl text-romantic-600 mb-4">You win!</h3>
+                        <p class="text-lg text-romantic-800 mb-6">You'll get a lucky gift tonight 😏</p>
+                        <div class="slider-container" data-target="3">
+                            <div class="slider-text">Slide to Read</div>
+                            <div class="slider-fill"></div>
+                            <div class="slider-handle">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Letter (The Interactive Envelope) -->
+        <section id="letter">
+            <div class="overlay" id="letter-overlay" onclick="toggleLetter()"></div>
+            <div class="content-wrap text-center px-4 w-full">
+                <h2 class="font-script text-5xl text-white mb-12">One final surprise...</h2>
+                
+                <div class="envelope-wrapper" id="envelope" onclick="toggleLetter()">
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal">Open<br>Me</div>
+                    <div class="envelope-body"></div>
+                    
+                    <!-- This is the actual letter paper -->
+                    <div class="letter-paper" id="paper">
+                        <div class="letter-scroll-area text-left text-romantic-900">
+                            <h2 class="font-script text-4xl text-romantic-600 mb-6 text-center">To Kelia...</h2>
+                            <div class="space-y-4 font-serif leading-relaxed">
+                                <p>Happy anniversary my baby love! I can't believe we are 1 year together already. Time flies so fast, my baby.</p>
+                                <p>Over the past 365 days, you've brought so much joy, laughter, and light into my life. From our late-night texting during the talking stage to our daily calls now as your boyfriend, I still can't believe I get to call you mine.</p>
+                                <p>Thank you for loving me exactly as I am, for supporting my dreams, and for loving me the way I always wished to be loved. You are my safe space where I can tell you everything. I look forward to making a million more memories with you in the years to come.</p>
+                                <p>Wish we marry soon! thank for being and dealing with eachother for 1 years my baby. thank for keeping our love up always, i love u so muc, i stil remember first time we call that im too shy to talk to u and i remember how awkward tha call go, i really miss the day thing was so easier than this, ofc it'll get harder and harder but i know we'll holding each other hand to passs it together.</p>
+                                <p>i love u so much baby thank for everything and evry effort that u amke for us and and and and and and i write by myself no ai u dont have to say thta i use ai🤣, i love u so much my princess anddddd we are 1 year tg that mean its a real anniversaryyyyyyy congrat my baby loveeeeeeeeeeee</p>
+                                <p>Je t'aime tellement mon amour. J'espère qu'un jour on se mariera et qu'on vivra ensemble. Ça va peut-être te faire rire parce que j'utilise la traduction. Je t'aime tellement mon amour. J'espère qu'on continuera comme ça pour toujours, même pendant 100 millions d'années. Je sais que je ne suis pas le meilleur petit ami pour toi, mais sache au moins que dans mon cœur, il n'y a que toi et personne d'autre.</p>
+                                <p>Et rien ne changera mon amour pour toi, bébé, jamais. Je t'aime tellement Kelia, je t'aime vraiment. J'espère qu'on passera encore de belles années ensemble, bébé. Joyeux premier anniversary !</p>
+                                <p class="font-medium text-romantic-700">I LOVE YOU SO MUCH MY PRINCESS.</p>
+                                <div class="mt-8 text-right">
+                                    <p class="font-script text-2xl text-romantic-600">With all my love,</p>
+                                    <p class="font-bold">Dew</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p id="envelope-hint" class="text-white/70 mt-12 animate-bounce">Click the envelope to open</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        let currentSection = 0;
+        const totalSections = 4;
+        let referenceDate;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playTickSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.frequency.setValueAtTime(800 + Math.random() * 200, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+        }
+
+        function playTransitionSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + (i * 0.1));
+                gain.gain.setValueAtTime(0, now + (i * 0.1));
+                gain.gain.linearRampToValueAtTime(0.05, now + (i * 0.1) + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + (i * 0.1) + 1.5);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now + (i * 0.1)); osc.stop(now + (i * 0.1) + 1.5);
+            });
+        }
+        
+        function goToSection(index) {
+            if (index < 0 || index >= totalSections) return;
+            playTransitionSound();
+            const container = document.getElementById('main-container');
+            container.style.transform = `translateY(-${index * 100}vh)`;
+            document.body.className = `antialiased overflow-hidden relative bg-step-${index}`;
+            document.querySelectorAll('section').forEach((s, i) => {
+                i === index ? setTimeout(() => s.classList.add('active-section'), 100) : s.classList.remove('active-section');
+            });
+            currentSection = index;
+        }
+
+        function toggleLetter() {
+            const env = document.getElementById('envelope');
+            const hint = document.getElementById('envelope-hint');
+            const isOpen = env.classList.toggle('open');
+            // Paper noise removed as requested
+            if(hint) hint.style.opacity = isOpen ? "0" : "1";
+        }
+
+        function initSliders() {
+            document.querySelectorAll('.slider-container').forEach(slider => {
+                const handle = slider.querySelector('.slider-handle');
+                const fill = slider.querySelector('.slider-fill');
+                const target = parseInt(slider.getAttribute('data-target'));
+                let dragging = false, startX = 0, current = 0, max = 0, lastTick = 0;
+
+                const start = e => {
+                    dragging = true;
+                    max = slider.clientWidth - handle.clientWidth - 8;
+                    startX = (e.type === 'touchstart' ? e.touches[0].clientX : e.clientX) - current;
+                };
+                const move = e => {
+                    if (!dragging) return;
+                    const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+                    current = Math.max(0, Math.min(x - startX, max));
+                    handle.style.transform = `translateX(${current}px)`;
+                    fill.style.width = `${current + 26}px`;
+                    if (Math.abs(current - lastTick) > 25) { playTickSound(); lastTick = current; }
+                    if (current >= max - 1) { dragging = false; finish(); }
+                };
+                const finish = () => {
+                    handle.style.transform = `translateX(${max}px)`;
+                    fill.style.width = `100%`;
+                    setTimeout(() => { goToSection(target); setTimeout(reset, 1000); }, 250);
+                };
+                const reset = () => {
+                    current = 0; handle.style.transform = `translateX(0px)`; fill.style.width = `0px`;
+                };
+                handle.addEventListener('mousedown', start);
+                window.addEventListener('mousemove', move);
+                window.addEventListener('mouseup', () => dragging = false);
+                handle.addEventListener('touchstart', start, {passive: true});
+                window.addEventListener('touchmove', e => { if(dragging) {e.preventDefault(); move(e);} }, {passive: false});
+            });
+        }
+
+        function initializeReferenceTime() {
+            const now = new Date();
+            referenceDate = new Date(now.getTime() - (364 * 24 * 60 * 60 * 1000));
+        }
+
+        function updateCounter() {
+            const diff = Math.max(0, new Date() - referenceDate);
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+            document.getElementById('days').innerText = d;
+            document.getElementById('hours').innerText = h;
+            document.getElementById('minutes').innerText = m;
+            document.getElementById('seconds').innerText = s;
+        }
+
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const size = Math.random() * 15 + 10;
+            heart.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#f472b6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        const questions = [{t: "we met at 30 of march?", a: false}, {t: "we met at 26 of march?", a: true}, {t: "Dew love kelia so much much?", a: true}];
+        let qIndex = 0, score = 0;
+
+        function renderQuestion() {
+            if (qIndex >= questions.length) { 
+                document.getElementById('quiz-area').classList.add('hidden');
+                document.getElementById('win-screen').classList.replace('hidden', 'flex');
+                return; 
+            }
+            document.getElementById('question-text').innerText = questions[qIndex].t;
+            document.getElementById('feedback-text').innerText = "";
+        }
+
+        function answerQuestion(val) {
+            const correct = (val === questions[qIndex].a);
+            if (correct) { score += 10; document.getElementById('score-display').innerText = score; }
+            document.getElementById('feedback-text').innerText = correct ? "Correct! 🎉" : "Incorrect... 🥺";
+            setTimeout(() => { qIndex++; renderQuestion(); }, 1200);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeReferenceTime();
+            updateCounter(); setInterval(updateCounter, 1000);
+            setInterval(createHeart, 500);
+            renderQuestion(); initSliders();
+            window.addEventListener('click', () => audioCtx.state === 'suspended' && audioCtx.resume(), {once: true});
+        });
+    </script>
+</body>
+</html>
